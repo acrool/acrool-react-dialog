@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.0.3](https://github.com/acrool/acrool-react-dialog/compare/v2.0.1...v2.0.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* close the dialog when the exit animation is skipped ([e07881b](https://github.com/acrool/acrool-react-dialog/commit/e07881b484bbada5e2c809a80c2c19541ab724e5))
+
 ### [2.0.2](https://github.com/acrool/acrool-react-dialog/compare/v2.0.1...v2.0.2) (2026-12-22)
 
 
