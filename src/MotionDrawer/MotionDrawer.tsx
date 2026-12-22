@@ -87,7 +87,13 @@ const MotionDrawer = ({
         const maskMotion = defaultMaskMotion[step];
 
         if(checkIsSkipMotion(contentEl) || !maskEl || !contentEl){
-            if(!isPresent) safeToRemove?.();
+            // 子層的 layout effect 比 AnimatePresence 登記離場更早執行，同步呼叫 safeToRemove 會被忽略、
+            // 節點永遠留著，所以延後一個 microtask
+            if(!isPresent){
+                queueMicrotask(() => {
+                    if(!isPresentRef.current) safeToRemove?.();
+                });
+            }
             return;
         }
 
