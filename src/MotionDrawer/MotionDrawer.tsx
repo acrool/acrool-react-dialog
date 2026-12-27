@@ -85,6 +85,7 @@ const MotionDrawer = ({
         const step = isPresent ? 'enter': 'exit';
         const contentMotion = modalOptions?.motion?.[step] ?? defaultContentMotion[step];
         const maskMotion = defaultMaskMotion[step];
+        const maskOptions = {...maskMotion.options, ...modalOptions?.maskAnimation?.[step]};
 
         if(checkIsSkipMotion(contentEl) || !maskEl || !contentEl){
             // 子層的 layout effect 比 AnimatePresence 登記離場更早執行，同步呼叫 safeToRemove 會被忽略、
@@ -98,7 +99,7 @@ const MotionDrawer = ({
         }
 
         const animations = [
-            animate(maskEl, maskMotion.keyframes, maskMotion.options),
+            animate(maskEl, maskMotion.keyframes, maskOptions),
             animate(contentEl, contentMotion.keyframes, contentMotion.options),
         ];
 
