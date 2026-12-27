@@ -102,6 +102,22 @@ const Example = () => {
 - dialog.confirm
 
 
+### Animation
+
+Pass `modalOptions` to `DialogPortal`. `motion` replaces the content animation, `maskAnimation` only changes the timing of the mask fade (default: enter `.3`, exit `.18` seconds, no delay).
+
+```tsx
+<DialogPortal
+    modalOptions={{
+        // the content leaves first, the background brightens slightly later
+        maskAnimation: {
+            exit: {duration: .2, delay: .05, ease: [.3, 0, .4, 1]},
+        },
+    }}
+/>
+```
+
+
 There is also a example that you can play with it:
 
 [![Play react-editext-example](https://raw.githubusercontent.com/acrool/acrool-react-dialog/main/play-in-example-button.svg)](https://acrool-react-dialog.pages.dev)

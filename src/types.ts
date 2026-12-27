@@ -87,19 +87,24 @@ export interface IDialogProps {
 
 
 /**
+ * 一段動畫的時間與曲線
+ */
+export interface IModalAnimationOptions {
+    /** 秒 */
+    duration?: number
+    /** 秒 */
+    delay?: number
+    /** 曲線名稱或 cubic-bezier 的四個數值 */
+    ease?: 'linear'|'easeIn'|'easeOut'|'easeInOut'|[number, number, number, number]
+}
+
+/**
  * 一段動畫 (進場或離場)
  * keyframes 與 options 會直接交給 motion mini 的 animate (Web Animations API)
  */
 export interface IModalAnimation {
     keyframes: Record<string, string|number|Array<string|number>>
-    options?: {
-        /** 秒 */
-        duration?: number,
-        /** 秒 */
-        delay?: number,
-        /** 曲線名稱或 cubic-bezier 的四個數值 */
-        ease?: 'linear'|'easeIn'|'easeOut'|'easeInOut'|[number, number, number, number],
-    }
+    options?: IModalAnimationOptions
 }
 
 /**
@@ -110,10 +115,22 @@ export interface IModalMotion {
     exit?: IModalAnimation
 }
 
+/**
+ * 遮罩的進場、離場動畫
+ * 遮罩固定是淡入、淡出，這裡只調整時間與曲線；沒有給的用預設值 (淡入 0.3 秒、淡出 0.18 秒)
+ */
+export interface IMaskAnimation {
+    enter?: IModalAnimationOptions
+    /** 例如 {delay: .05} 讓內容先收掉、背景晚一點才亮回來 */
+    exit?: IModalAnimationOptions
+}
+
 export interface IModalOptions {
     className?: string
     /** 自訂內容區塊的動畫，未提供時使用預設動畫 */
     motion?: IModalMotion
+    /** 調整遮罩動畫的時間與曲線，未提供時使用預設動畫 */
+    maskAnimation?: IMaskAnimation
 }
 
 
