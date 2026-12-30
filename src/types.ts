@@ -99,12 +99,21 @@ export interface IModalAnimationOptions {
 }
 
 /**
+ * 內容的一段動畫的時間與曲線
+ * 個別屬性可以另外給，沒有給的用外層的，例如 {duration: .4, opacity: {duration: .12}} 讓淡入比縮放先走完
+ */
+export interface IModalContentAnimationOptions extends IModalAnimationOptions {
+    opacity?: IModalAnimationOptions
+    transform?: IModalAnimationOptions
+}
+
+/**
  * 一段動畫 (進場或離場)
  * keyframes 與 options 會直接交給 motion mini 的 animate (Web Animations API)
  */
 export interface IModalAnimation {
     keyframes: Record<string, string|number|Array<string|number>>
-    options?: IModalAnimationOptions
+    options?: IModalContentAnimationOptions
 }
 
 /**
@@ -117,11 +126,12 @@ export interface IModalMotion {
 
 /**
  * 遮罩的進場、離場動畫
- * 遮罩固定是淡入、淡出，這裡只調整時間與曲線；沒有給的用預設值 (淡入 0.3 秒、淡出 0.18 秒)
+ * 遮罩固定是淡入、淡出，這裡只調整時間與曲線；沒有給的用預設值
+ * (淡入 0.2 秒；淡出 0.2 秒、晚 0.05 秒才開始：內容先收掉、背景晚一點才亮回來)
  */
 export interface IMaskAnimation {
     enter?: IModalAnimationOptions
-    /** 例如 {delay: .05} 讓內容先收掉、背景晚一點才亮回來 */
+    /** 例如 {delay: 0} 讓背景和內容同時開始淡出 */
     exit?: IModalAnimationOptions
 }
 

@@ -17,25 +17,24 @@ const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffec
 
 /**
  * 預設動畫
- * 遮罩: 淡入、淡出
- * 內容: 進場由上方略為縮小處彈入，離場略為縮小並往上快速淡出
+ * 遮罩: 先暗下來，內容再進來；關閉時晚一點才變亮，內容快不見了背景才亮
+ *       (兩個一起慢慢淡出的話，背景已經亮了、內容還淡淡地留著，看起來像殘影)
+ * 內容: 在原地淡入、略為放大，一路減速、不回彈；淡入走在前面，看得清楚的時候還在動。
+ *       關閉時略為縮小、很快淡掉，比進場短、不減速
  */
 const defaultMaskMotion: Required<IModalMotion> = {
-    enter: {keyframes: {opacity: [0, 1]}, options: {duration: .3}},
-    // 離場要比進場快，與內容同時結束
-    exit: {keyframes: {opacity: 0}, options: {duration: .18, ease: 'easeOut'}},
+    enter: {keyframes: {opacity: [0, 1]}, options: {duration: .2, ease: 'easeOut'}},
+    exit: {keyframes: {opacity: 0}, options: {duration: .2, delay: .05, ease: [.3, 0, .4, 1]}},
 };
 
 const defaultContentMotion: Required<IModalMotion> = {
     enter: {
-        keyframes: {opacity: [0, 1], transform: ['translateY(-20px) scale(.8)', 'translateY(0) scale(1)']},
-        // 帶一點回彈的曲線，近似原本的 spring
-        options: {duration: .4, ease: [.22, 1.2, .36, 1]},
+        keyframes: {opacity: [0, 1], transform: ['scale(.95)', 'scale(1)']},
+        options: {duration: .4, ease: [.2, .6, .2, 1], opacity: {duration: .12, ease: 'easeOut'}},
     },
     exit: {
-        // 短而且一開始就明顯變淡 (easeOut)：按下後立刻有反應，不拖尾
-        keyframes: {opacity: 0, transform: 'translateY(-8px) scale(.96)'},
-        options: {duration: .18, ease: 'easeOut'},
+        keyframes: {opacity: 0, transform: 'scale(.97)'},
+        options: {duration: .2, ease: [.3, .2, .7, .8], opacity: {duration: .12, ease: 'linear'}},
     },
 };
 
