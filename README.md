@@ -104,14 +104,24 @@ const Example = () => {
 
 ### Animation
 
-Pass `modalOptions` to `DialogPortal`. `motion` replaces the content animation, `maskAnimation` only changes the timing of the mask fade (default: enter `.3`, exit `.18` seconds, no delay).
+By default the mask darkens first, the dialog fades in quickly and settles from `.95` without bouncing;
+on close the dialog shrinks to `.97` and fades out first, and the background brightens slightly later.
+
+| | fade | scale | mask |
+|---|---|---|---|
+| enter | `.12`s `easeOut` | `.4`s `[.2, .6, .2, 1]` | `.2`s `easeOut` |
+| exit | `.12`s `linear` | `.2`s `[.3, .2, .7, .8]` | `.2`s `[.3, 0, .4, 1]`, delayed `.05`s |
+
+Pass `modalOptions` to `DialogPortal` to change it. `motion` replaces the content animation
+(`options.opacity` / `options.transform` give one property its own timing), `maskAnimation` only changes the timing of the mask fade;
+what you leave out keeps the default.
 
 ```tsx
 <DialogPortal
     modalOptions={{
-        // the content leaves first, the background brightens slightly later
+        // fade the background out together with the dialog, without the delay
         maskAnimation: {
-            exit: {duration: .2, delay: .05, ease: [.3, 0, .4, 1]},
+            exit: {delay: 0, ease: 'easeOut'},
         },
     }}
 />
